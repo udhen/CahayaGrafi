@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pilih Layanan Lengkap | CahayaGrafi</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Variabel Warna & Style */
+      :root {
+        --primary-red: #8b0000;
+        --dark-red: #4a0000;
+        --light-cream: #fffdf5;
+        --glass: rgba(255, 255, 255, 0.1);
+        --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--dark-red),
+          var(--primary-red)
+        );
+        color: var(--light-cream);
+        line-height: 1.6;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 20px;
+      }
+
+      /* Efek Muncul saat Scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      h1 {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        font-weight: 300;
+        opacity: 0.8;
+      }
+
+      /* --- GRID LAYANAN --- */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin-bottom: 80px;
+      }
+
+      .service-card {
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 30px 20px;
+        border-radius: 20px;
+        text-align: center;
+        text-decoration: none;
+        color: white;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 220px;
+      }
+
+      .service-card:hover {
+        background: var(--light-cream);
+        color: var(--primary-red);
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .service-card i {
+        font-size: 35px;
+        margin-bottom: 15px;
+        color: #ff9a9a;
+        transition: 0.4s;
+      }
+      .service-card:hover i {
+        color: var(--primary-red);
+        transform: scale(1.2);
+      }
+      .service-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .service-card p {
+        font-size: 12px;
+        opacity: 0.8;
+        font-weight: 300;
+      }
+
+      /* --- SECTION HASIL FOTO (GALLERY) --- */
+      .portfolio-section {
+        width: 100%;
+        max-width: 1200px;
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .section-divider {
+        width: 80px;
+        height: 4px;
+        background: #ff9a9a;
+        margin: 0 auto 40px;
+        border-radius: 2px;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .portfolio-item {
+        position: relative;
+        height: 350px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+      }
+
+      .portfolio-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+
+      /* Overlay Keterangan Foto saat di Hover */
+      .item-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 30px 20px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: var(--transition);
+        text-align: left;
+      }
+
+      .portfolio-item:hover img {
+        transform: scale(1.1);
+      }
+      .portfolio-item:hover .item-overlay {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .item-overlay h4 {
+        font-size: 18px;
+        margin-bottom: 5px;
+      }
+      .item-overlay span {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #ff9a9a;
+      }
+
+      /* Link Kembali */
+      .back-link {
+        text-decoration: none;
+        color: var(--light-cream);
+        border: 1px solid var(--light-cream);
+        padding: 12px 30px;
+        border-radius: 50px;
+        transition: 0.3s;
+        margin-top: 30px;
+        display: inline-block;
+      }
+      .back-link:hover {
+        background: var(--light-cream);
+        color: var(--primary-red);
+      }
+
+      /* Responsif HP */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="reveal">
+      <h1>LAYANAN KAMI</h1>
+      <p class="subtitle">
+        Kualitas visual terbaik untuk setiap momen berharga Anda
+      </p>
+    </header>
+
+    <div class="services-grid">
+      <a href="contact.html?service=Foto%20Wisuda" class="service-card reveal">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Foto Wisuda</h3>
+        <p>Rayakan kelulusan dengan foto elegan</p>
+      </a>
+
+      <a href="contact.html?service=Engagement" class="service-card reveal">
+        <i class="fas fa-ring"></i>
+        <h3>Engagement</h3>
+        <p>Dokumentasi janji suci lamaran</p>
+      </a>
+
+      <a href="contact.html?service=Pernikahan" class="service-card reveal">
+        <i class="fas fa-heart"></i>
+        <h3>Pernikahan</h3>
+        <p>Wedding & Pre-wedding profesional</p>
+      </a>
+
+      <a
+        href="contact.html?service=Cinematic%20Video"
+        class="service-card reveal"
+      >
+        <i class="fas fa-play-circle"></i>
+        <h3>Cinematic Video</h3>
+        <p>Film pendek & dokumentasi acara</p>
+      </a>
+
+      <a
+        href="contact.html?service=Content%20Creator"
+        class="service-card reveal"
+      >
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Content Creator</h3>
+        <p>Meningkatkan branding bisnis Anda</p>
+      </a>
+
+      <a href="contact.html?service=Baby%20Family" class="service-card reveal">
+        <i class="fas fa-baby"></i>
+        <h3>Baby & Family</h3>
+        <p>Momen hangat bersama keluarga</p>
+      </a>
+    </div>
+
+    <section class="portfolio-section">
+      <div class="reveal">
+        <h2 class="section-title">Hasil Karya Terbaik</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop"
+            alt="Wedding"
+          />
+          <div class="item-overlay">
+            <span>Wedding</span>
+            <h4>The Eternal Love</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop"
+            alt="Wisuda"
+          />
+          <div class="item-overlay">
+            <span>Graduation</span>
+            <h4>A New Journey Begins</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop"
+            alt="Engagement"
+          />
+          <div class="item-overlay">
+            <span>Engagement</span>
+            <h4>Precious Promise</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=800&auto=format&fit=crop"
+            alt="Event"
+          />
+          <div class="item-overlay">
+            <span>Event</span>
+            <h4>Corporate Gathering</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-162070612211c-619daecefbc8?q=80&w=800&auto=format&fit=crop"
+            alt="Produk"
+          />
+          <div class="item-overlay">
+            <span>Product</span>
+            <h4>Minimalist Branding</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1544126592-807daa2b565b?q=80&w=800&auto=format&fit=crop"
+            alt="Family"
+          />
+          <div class="item-overlay">
+            <span>Family</span>
+            <h4>Warm Togetherness</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+
+    <script>
+      /* Fungsi Animasi Muncul saat Scroll */
+      function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+          var windowHeight = window.innerHeight;
+          var elementTop = reveals[i].getBoundingClientRect().top;
+          var elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+          }
+        }
+      }
+      window.addEventListener("scroll", reveal);
+      // Jalankan sekali saat load
+      reveal();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fdf5eb;
+    color: #4a3a3a;
+}
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%;
+}
+
+nav ul {
+    display: flex; list-style: none; gap: 25px;
+}
+
+nav ul li a { text-decoration: none; color: #4a3a3a; font-size: 14px; }
+
+.header-right { display: flex; align-items: center; gap: 20px; }
+
+.search-box input {
+    background: #fff; border: none; padding: 8px 15px;
+    border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Layout Detail */
+.product-detail {
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 20px 5%; min-height: 60vh;
+}
+
+.detail-text h1 { font-size: 50px; line-height: 1.1; margin-bottom: 20px; }
+.detail-text p { max-width: 300px; font-size: 13px; color: #777; margin-bottom: 25px; }
+
+.price-action { display: flex; align-items: center; gap: 20px; }
+.price { font-size: 32px; font-weight: bold; }
+
+.btn-buy-now {
+    background: #fff; border: none; padding: 10px 25px;
+    border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 10px;
+}
+
+.btn-buy-now span {
+    background: #ff9f1c; color: white; width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+
+/* Bagian Gambar Tengah */
+.detail-image { position: relative; }
+.green-circle {
+    position: absolute; width: 300px; height: 300px;
+    background: #6a8e61; border-radius: 50%; z-index: -1;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.product-img { width: 280px; }
+
+.gift-guide-tag {
+    position: absolute; bottom: -20px; right: -50px;
+    background: white; padding: 15px; border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 180px; font-size: 10px;
+}
+
+/* Fitur Sisi Kanan */
+.features { display: flex; flex-direction: column; gap: 25px; }
+.feature-item { display: flex; align-items: center; gap: 15px; }
+.icon-circle {
+    width: 45px; height: 45px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.red { background: #ffdada; }
+.orange { background: #ffe8d1; }
+.green { background: #d1f2eb; }
+.feature-info strong { font-size: 14px; }
+.feature-info p { font-size: 11px; color: #888; }
+
+/* Slider Bawah */
+.product-slider {
+    background: #362a2a; border-radius: 50px 50px 0 0;
+    margin-top: 50px; padding: 40px;
+    display: flex; justify-content: center; align-items: center; gap: 40px;
+    color: white;
+}
+
+.slider-item { text-align: center; opacity: 0.6; }
+.slider-item.active-item { opacity: 1; transform: scale(1.2); }
+.slider-item p { font-size: 12px; margin-top: 10px; }
+.slider-item span { font-size: 10px; color: #aaa; }
+
+.thumb-circle {
+    width: 100px; height: 100px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+}
+.pink { background: #e07aad; }
+.green-dark { background: #5c7c59; }
+.brown { background: #8d6e63; }
+.thumb-circle img { width: 70px; }
+
+.nav-btn {
+    background: white; border: none; width: 40px; height: 40px;
+    border-radius: 50%; cursor: pointer; font-size: 18px;
+}

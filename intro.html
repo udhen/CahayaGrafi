@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CahayaGrafi | Portfolio Visual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #8b0000;
+            --dark-red: #4a0000;
+            --light-cream: #fffdf5;
+            --gold-shimmer: rgba(255, 253, 245, 0.4);
+            --transition-speed: 0.5s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--primary-red), var(--dark-red));
+            color: var(--light-cream);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Latar Belakang Cahaya Berdenyut */
+        .glow-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            z-index: 1;
+            animation: pulse 5s infinite alternate ease-in-out;
+        }
+
+        /* Container Konten */
+        .landing-container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Judul Brand Utama - Solid agar tidak hilang */
+        .brand-title {
+            font-size: clamp(2.5rem, 9vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: var(--light-cream); 
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: entrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+        }
+
+        .brand-title span {
+            font-weight: 300;
+            opacity: 0.6;
+        }
+
+        /* Efek Kilau yang berjalan di atas teks */
+        .brand-title::after {
+            content: "CAHAYAGRAFI";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            color: transparent;
+            background: linear-gradient(90deg, transparent, var(--gold-shimmer), transparent);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmerEffect 4s infinite linear 2s;
+            pointer-events: none;
+        }
+
+        /* Tagline */
+        .tagline {
+            font-size: clamp(10px, 2vw, 16px);
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 45px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards 1.5s;
+        }
+
+        /* Tombol Jelajahi */
+        .enter-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--light-cream);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 18px 50px;
+            border: 1px solid rgba(255, 253, 245, 0.2);
+            border-radius: 50px;
+            opacity: 0;
+            background: rgba(255, 253, 245, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all var(--transition-speed) ease;
+            animation: fadeIn 2s ease forwards 2.2s;
+        }
+
+        .enter-btn:hover {
+            background-color: var(--light-cream);
+            color: var(--primary-red);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Partikel Melayang */
+        .particle {
+            position: absolute;
+            background: var(--light-cream);
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: float 15s infinite linear;
+        }
+
+        /* --- ANIMASI --- */
+        @keyframes entrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                letter-spacing: clamp(10px, 2.5vw, 22px);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmerEffect {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+        }
+
+        /* Responsif HP */
+        @media (max-width: 600px) {
+            .brand-title { letter-spacing: 6px; }
+            @keyframes entrance {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                    letter-spacing: 8px;
+                }
+            }
+            .enter-btn { width: 85%; padding: 15px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <div class="particle" style="width:2px; height:2px; left:10%; animation-delay: 0s;"></div>
+    <div class="particle" style="width:4px; height:4px; left:30%; animation-delay: 4s;"></div>
+    <div class="particle" style="width:3px; height:3px; left:70%; animation-delay: 2s;"></div>
+    <div class="particle" style="width:2px; height:2px; left:85%; animation-delay: 6s;"></div>
+
+    <main class="landing-container">
+        <h1 class="brand-title">Cahaya<span>Grafi</span></h1>
+        
+        <p class="tagline">Merah Berani, Visual Mandiri</p>
+
+        <a href="index.html" class="enter-btn">Jelajahi Karya</a>
+    </main>
+
+</body>
+</html>

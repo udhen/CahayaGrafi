@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CahayaGrafi | Merah Berani, Visual Mandiri</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ROOT VARIABLES --- */
+        :root {
+            --primary-red: #8b0000;
+            --dark-red: #4a0000;
+            --bright-red: #ff0000;
+            --light-cream: #fffdf5;
+            --text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            --transition-smooth: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & BASIC SETTINGS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--light-cream);
+            overflow: hidden; /* Mencegah scrollbar muncul */
+            height: 100vh;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            width: 100%;
+            height: 100vh;
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- BACKGROUND DINAMIS (Berdasarkan Slide Aktif) --- */
+        .active-slide-1 { background: radial-gradient(circle at center, #a00000 0%, #4a0000 100%); }
+        .active-slide-2 { background: radial-gradient(circle at center, #8b0000 0%, #300000 100%); }
+        .active-slide-3 { background: radial-gradient(circle at center, #700000 0%, #200000 100%); }
+
+        /* --- NAVIGASI --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Animasi masuk untuk Logo & Nav Items */
+        .logo, nav ul li, .btn-nav {
+            opacity: 0;
+            animation: fadeInDown 0.5s ease forwards;
+        }
+
+        .logo { 
+            font-size: 26px; 
+            font-weight: 900; 
+            color: var(--light-cream); 
+            letter-spacing: 2px;
+            text-shadow: var(--text-shadow);
+            animation-delay: 0.2s;
+        }
+        .logo span { font-weight: 300; opacity: 0.7; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        /* Delasi animasi untuk item nav */
+        nav ul li:nth-child(1) { animation-delay: 0.3s; }
+        nav ul li:nth-child(2) { animation-delay: 0.4s; }
+        nav ul li:nth-child(3) { animation-delay: 0.5s; }
+        nav ul li:nth-child(4) { animation-delay: 0.6s; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-red);
+            background: var(--light-cream);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.2);
+        }
+
+        .btn-nav {
+            text-decoration: none;
+            color: #fff;
+            background: #b30000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(179, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation-delay: 0.7s;
+        }
+
+        .btn-nav:hover {
+            background: var(--bright-red);
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 0, 0, 0.5);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding-top: 80px; /* Memberi ruang untuk nav */
+        }
+
+        /* Teks Latar Belakang Besar */
+        .bg-text {
+            position: absolute;
+            font-size: 22vw;
+            font-weight: 900;
+            opacity: 0.04;
+            letter-spacing: 60px;
+            z-index: 1;
+            pointer-events: none;
+            color: white;
+            text-transform: uppercase;
+            /* Animasi pulsing pelan */
+            animation: textPulse 8s infinite ease-in-out;
+        }
+
+        /* Wrapper untuk Gambar Slider */
+        .slider-wrapper {
+            position: relative;
+            width: 85%;
+            max-width: 400px;
+            aspect-ratio: 4 / 5;
+            z-index: 5;
+            /* Animasi masuk wrapper */
+            opacity: 0;
+            animation: fadeInPos 1s ease forwards 0.5s;
+        }
+
+        .hero-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transform: scale(0.9) translateY(40px);
+            transition: var(--transition-smooth);
+            filter: drop-shadow(0 20px 60px rgba(0,0,0,0.6));
+        }
+
+        /* State Gambar Aktif */
+        .hero-img.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* --- BOTTOM PANEL --- */
+        .bottom-panel {
+            position: absolute;
+            bottom: 50px;
+            left: 8%;
+            width: 84%;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            align-items: center;
+            z-index: 10;
+            gap: 20px;
+        }
+
+        /* Kontainer Deskripsi */
+        .description-container { min-height: 70px; }
+
+        .desc {
+            font-size: 13px;
+            font-weight: 300;
+            display: none;
+            line-height: 1.7;
+            color: rgba(255, 253, 245, 0.8);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Animasi Teks Masuk */
+        .desc.active-desc { 
+            display: block; 
+            animation: fadeInUpSlight 0.8s forwards; 
+        }
+
+        /* Tombol Kontrol (Panah) */
+        .controls { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 25px; 
+        }
+
+        .arrow {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arrow:hover { 
+            background: white; 
+            color: var(--primary-red); 
+            transform: scale(1.1);
+            border-color: white;
+        }
+
+        /* Tombol Hubungi Kami Utama */
+        .order-btn {
+            background: white;
+            color: var(--primary-red);
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 12px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden; /* Penting untuk efek shimmer */
+            animation: pulse-white 2s infinite;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Efek Shimmer (Kilatan) pada Tombol saat Hover */
+        .order-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .order-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Kontainer Statistik */
+        .stats-container { min-height: 50px; }
+
+        .stats { 
+            display: none; 
+            justify-content: flex-end; 
+            gap: 35px; 
+            text-align: right;
+        }
+
+        /* Animasi Stats Masuk */
+        .stats.active-stats { 
+            display: flex; 
+            animation: fadeInRightSlight 0.8s forwards; 
+        }
+
+        .stat-item h3 { 
+            font-size: 28px; 
+            font-weight: 900; 
+            color: #fff;
+            text-shadow: var(--text-shadow);
+        }
+        .stat-item p { 
+            font-size: 10px; 
+            text-transform: uppercase; 
+            opacity: 0.7; 
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        /* --- KEYFRAMES ANIMASI CSS --- */
+        
+        /* Muncul dari atas */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Muncul di posisi fixed (untuk wrapper gambar) */
+        @keyframes fadeInPos {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Teks besar pulsing pelan */
+        @keyframes textPulse {
+            0%, 100% { opacity: 0.04; transform: scale(1); }
+            50% { opacity: 0.06; transform: scale(1.02); }
+        }
+
+        /* Muncul dari bawah sedikit */
+        @keyframes fadeInUpSlight {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Muncul dari kanan sedikit */
+        @keyframes fadeInRightSlight {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Pulsa bayangan putih untuk tombol */
+        @keyframes pulse-white {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* --- RESPONSIVE SETTINGS (Mobile Friendly) --- */
+        @media (max-width: 900px) {
+            nav { padding: 20px 5%; }
+            nav ul { display: none; } /* Sembunyikan menu di mobile */
+            .logo { font-size: 20px; }
+            .bg-text { font-size: 30vw; letter-spacing: 20px; }
+            
+            .bottom-panel { 
+                grid-template-columns: 1fr; 
+                gap: 25px; 
+                text-align: center; 
+                bottom: 30px;
+                left: 5%;
+                width: 90%;
+            }
+            
+            .description-container { order: 2; }
+            .controls { order: 1; margin-bottom: 10px; }
+            .stats-container { order: 3; }
+            
+            .desc { font-size: 12px; }
+            .slider-wrapper { max-width: 280px; margin-top: -50px; }
+            
+            .stats.active-stats { justify-content: center; text-align: center; gap: 25px; }
+            .stat-item h3 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="main-container" class="container active-slide-1"> 
+        
+        <nav>
+            <div class="logo">Cahaya<span>Grafi</span></div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="order.html" class="btn-nav">Order Now</a>
+        </nav>
+
+        <main class="hero">
+            <h1 class="bg-text">CAHAYA</h1>
+            
+            <div id="slider-wrapper" class="slider-wrapper">
+                <img src="Fotografi.png" alt="Photography" class="hero-img img-1 active">
+                <img src="Video.png" alt="Videography" class="hero-img img-2">
+                <img src="hay.png" alt="Design" class="hero-img img-3">
+            </div>
+
+            <div class="bottom-panel">
+                
+                <div class="description-container">
+                    <p class="desc active-desc" id="desc-1">Ayo abadikan momen terindahmu dengan CahayaGrafi. Layanan fotografi profesional untuk pernikahan, event, dan personal branding.</p>
+                    <p class="desc" id="desc-2">Visualisasikan visi bisnismu. Dari logo hingga company profile, tim desain kami siap mewujudkan ide kreatifmu.</p>
+                    <p class="desc" id="desc-3">Ceritakan kisahmu melalui video sinematik. Layanan videography untuk wedding, iklan produk, dan dokumentasi event.</p>
+                </div>
+                
+                <div class="controls">
+                    <button class="arrow" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                    <a href="order.html" class="order-btn">HUBUNGI KAMI</a>
+                    <button class="arrow" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stats active-stats" id="stat-1">
+                        <div class="stat-item"><h3>150+</h3><p>Event</p></div>
+                        <div class="stat-item"><h3>100%</h3><p>Puas</p></div>
+                    </div>
+                    <div class="stats" id="stat-2">
+                        <div class="stat-item"><h3>50+</h3><p>Brand</p></div>
+                        <div class="stat-item"><h3>200+</h3><p>Desain</p></div>
+                    </div>
+                    <div class="stats" id="stat-3">
+                        <div class="stat-item"><h3>75+</h3><p>Video</p></div>
+                        <div class="stat-item"><h3>5★</h3><p>Rating</p></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 3;
+        // Ambil elemen dengan ID agar lebih spesifik
+        const container = document.getElementById('main-container');
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        const autoPlaySpeed = 5000; // Ubah jadi 5 detik agar user sempat membaca
+
+        function updateSlide(slideIndex) {
+            // Pastikan slideIndex valid
+            if (slideIndex > totalSlides) slideIndex = 1;
+            if (slideIndex < 1) slideIndex = totalSlides;
+            
+            currentSlide = slideIndex;
+
+            // -- Update Gambar --
+            // Hapus class active dari semua gambar di dalam wrapper
+            sliderWrapper.querySelectorAll('.hero-img').forEach(img => img.classList.remove('active'));
+            // Tambahkan class active ke gambar yang sesuai (index di JS mulai dari 0)
+            sliderWrapper.querySelector(`.hero-img:nth-child(${currentSlide})`).classList.add('active');
+
+            // -- Update Deskripsi --
+            document.querySelectorAll('.desc').forEach(desc => desc.classList.remove('active-desc'));
+            document.getElementById(`desc-${currentSlide}`).classList.add('active-desc');
+
+            // -- Update Stats --
+            document.querySelectorAll('.stats').forEach(stat => stat.classList.remove('active-stats'));
+            document.getElementById(`stat-${currentSlide}`).classList.add('active-stats');
+
+            // -- Update Latar Belakang Container --
+            container.className = 'container'; // Reset class dasar
+            container.classList.add(`active-slide-${currentSlide}`);
+        }
+
+        // Fungsi untuk pindah ke slide berikutnya
+        function nextSlide() {
+            updateSlide(currentSlide + 1);
+        }
+
+        // Jalankan Autoplay
+        let slideInterval = setInterval(nextSlide, autoPlaySpeed);
+
+        // -- Event Listener Tombol (Dengan Reset Timer) --
+        
+        document.getElementById('next-btn').addEventListener('click', () => {
+            nextSlide();
+            resetTimer();
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            updateSlide(currentSlide - 1);
+            resetTimer();
+        });
+
+        // Fungsi reset timer agar autoplay tidak bentrok dengan klik manual
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, autoPlaySpeed);
+        }
+
+        // Tambahan: Sedikit interaksi mouse move pada gambar (Parallax effect ringan)
+        sliderWrapper.addEventListener('mousemove', (e) => {
+            const { offsetWidth: width, offsetHeight: height } = sliderWrapper;
+            const { offsetX: x, offsetY: y } = e;
+            
+            // Hitung pergerakan (-10px sampai 10px)
+            const moveX = ((x / width) - 0.5) * 20;
+            const moveY = ((y / height) - 0.5) * 20;
+            
+            // Terapkan ke gambar yang aktif
+            const activeImg = sliderWrapper.querySelector('.hero-img.active');
+            if(activeImg) {
+                activeImg.style.transform = `translateX(${moveX}px) translateY(${moveY}px) scale(1.02)`;
+                activeImg.style.transition = 'transform 0.1s ease'; // Fast transition untuk move
+            }
+        });
+
+        // Kembalikan ke posisi semula saat mouse keluar
+        sliderWrapper.addEventListener('mouseleave', () => {
+            const activeImg = sliderWrapper.querySelector('.hero-img.active');
+            if(activeImg) {
+                activeImg.style.transform = `translateX(0) translateY(0) scale(1)`;
+                activeImg.style.transition = 'var(--transition-smooth)'; // Kembalikan ke transition lambat
+            }
+        });
+
+    </script>
+</body>
+</html>
